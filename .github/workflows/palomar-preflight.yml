@@ -1,0 +1,21 @@
+name: Palomar preflight for Three Observations
+run-name: Verify Three Observations 1a6b860 with the full Palomar workflow
+
+on:
+  push:
+    branches: [palomar-preflight]
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0
+    with:
+      repository: SalienceCassandra/palomar-elastic-spiral
+      commit: '1a6b8603f0b3a211ab3a67a4070c4914e385c531'
+      pipeline_commit: 'd066dabad07f4926a9cc6e51c0a69424d3305af0'
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
