@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: Three binary observations certify four-arm spiral alignment
+  description: Four logarithmic spiral arms become families of parallel lines in angle and log
+    radius. A probe reports whether at least two arms meet. For slopes 1/2, 3/4, 1 and 5/4,
+    three specified probes recognize exactly the translations that preserve the entire distance
+    score. Every pair of probes anywhere in the real chart admits a false match, including pairs
+    where the reference answers contain a negative.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 52C30
+  - 05B40
+
+sources:
+- title: Elastic Spiral I
+  authors:
+  - Cassandra Gustafson
+  type: private research note
+  location: Elastic_Spiral_01.pdf, pp. 4–5, “Three checks recognize a match” and “How the three
+    checks work”, 19 December 2026
+  relationship: formalizes
+  note: The crossing detector originated in the project’s geometric experiments. The alignment
+    question is a mathematical extension of that detector.
+- title: Witness Sets for Families of Binary Vectors
+  authors:
+  - Eyal Kushilevitz
+  - Nathan Linial
+  - Yuri Rabinovich
+  - Michael Saks
+  type: article
+  location: Journal of Combinatorial Theory, Series A 73 (1996), 376–380, opening definition
+  relationship: background
+  note: Witness sets for a particular binary word. Here locations may be chosen anywhere in
+    a continuous chart.
+  id: https://www.cs.huji.ac.il/~nati/PAPERS/klrs.pdf
+- title: Witness sets
+  authors:
+  - Gérard Cohen
+  - Hugues Randriam
+  - Gilles Zémor
+  type: preprint
+  location: arXiv:0902.0583 (2009), §§1–2
+  relationship: background
+  note: The distinction between distinguishing a single word and separating every pair by a
+    common coordinate set.
+  id: https://arxiv.org/abs/0902.0583
+
+related_formalizations:
+- id: https://github.com/SalienceCassandra/elastic-spiral
+  relationship: adapts
+  note: The source is ElasticSpiral01/ElasticSpiral.lean through Limits.exact_three, via the
+    private Alignment.lean port. The port updates imports and module visibility, removes a redundant
+    tactic and omits unrelated experiments. The earlier project is private. This edition contains
+    the proofs in full.
+
+status:
+  scope: This is certification of a given reference up to a period, for exact crossing bits
+    at fixed real locations. The translation is common to every probe. The result does not recover
+    an arbitrary real translation, estimate prime gaps or analyze finite precision.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: ElasticSpiral.Limits.exact_three
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: ElasticSpiral.Recovery.three_iff_period
+    file: Solution.lean
+    sorry_count: 0
+
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI Codex
+    framework: ChatGPT and Codex
+    tool_setup: Mathematical development, Lean 4.19.0, Mathlib, computational examples and exposition.
+    prompting_notes: Follow the natural-language questions about reconstruction and establish
+      the limits of the observations.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1, Lake, Mathlib, Python, theorem comparison, source checks and editing.
+    prompting_notes: Prepare the original claims as independently readable Palomar projects
+      and verify the ports.
+  notes: Cassandra Gustafson directed the inquiry through natural language. AI systems developed
+    the mathematical arguments, formal statements, Lean proofs, computational checks and exposition.
+    Earlier records do not identify every model revision.
+
+fidelity:
+  divergences: The source is ElasticSpiral01/ElasticSpiral.lean through Limits.exact_three,
+    via the private Alignment.lean port. The port updates imports and module visibility, removes
+    a redundant tactic and omits unrelated experiments. No known change to the selected mathematical
+    claims. This is certification of a given reference up to a period, for exact crossing bits
+    at fixed real locations. The translation is common to every probe. The result does not recover
+    an arbitrary real translation, estimate prime gaps or analyze finite precision.
+
+review:
+  status: unchecked
+  notes: No independent human peer review. Development checks included a local build, axiom
+    audit and comparison of exported declarations. These are local checks on the prepared sources.
+
+alignment:
+  namespace: ElasticSpiral
+  statements:
+  - source: Elastic Spiral I, Elastic_Spiral_01.pdf, pp. 4–5, “Three checks recognize a match”
+      and “How the three checks work”, 19 December 2026
+    lean: ElasticSpiral.Limits.exact_three
+    module: Solution
+    status: proved
+    note: Proves both the exact period lattice criterion and a counterexample for every pair
+      of real locations.
+  - source: Elastic Spiral I, Elastic_Spiral_01.pdf, pp. 4–5, “Three checks recognize a match”
+      and “How the three checks work”, 19 December 2026
+    lean: ElasticSpiral.Recovery.three_iff_period
+    module: Solution
+    status: proved
+    note: Equates the three positive readings with invariance of the full real-valued score
+      at every point.
+
+acknowledgements: Lean, Lake, Mathlib, Comparator, con-ron, NanoDa and Palomar contributors.
